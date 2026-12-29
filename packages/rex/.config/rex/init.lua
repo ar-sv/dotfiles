@@ -1,6 +1,10 @@
 -- Show or hide Rex from any app.
 rex.bind("cmd+\\", "client.visibility.toggle")
 
+-- Cycle through sessions.
+rex.bind("ctrl+alt+cmd+[", "session.previous")
+rex.bind("ctrl+alt+cmd+]", "session.next")
+
 -- Keep the native tab, split, zoom, find and prompt navigation shortcuts.
 rex.bind("cmd+n", "client.window.new")
 rex.bind("cmd+z", "session.undo_close")

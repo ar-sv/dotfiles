@@ -66,6 +66,7 @@ with Remote Control off.
 | Cmd+D / Cmd+Shift+D | Split right / down |
 | Cmd+Option+Arrow / Cmd+Control+Arrow | Focus / resize a pane |
 | Cmd+Shift+Enter | Zoom or restore a pane |
+| `Ctrl+Option+Cmd+[` / `Ctrl+Option+Cmd+]` | Previous / next session |
 | `Cmd+Shift+[` / `Cmd+Shift+]` | Previous / next tab |
 | Cmd+Left / Cmd+Right | Start / end of the command line |
 | Cmd+Up / Cmd+Down | Previous / next prompt |
