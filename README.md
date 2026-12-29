@@ -36,6 +36,21 @@ Then edit them:
 
 Restart your terminal after editing local shell config.
 
+## Rex
+
+Install Rex separately. The installer links
+[`packages/rex/.config/rex/init.lua`](packages/rex/.config/rex/init.lua) to
+`~/.config/rex/init.lua`. If you already have a standalone `init.lua`, move it
+to a backup before the first install.
+
+The bindings carry over the iTerm2 shortcuts. Cmd+Left/Right cycles through
+panes, Shift+Cmd+Left/Right moves tabs, and Shift+Enter sends Ctrl+J.
+
+To link only Rex from the repo root, run
+`stow --dir=packages --target="$HOME" --restow rex`.
+After editing the file, check it and reload the running server with
+`rex config check && rex config reload`. Run `rex keymap` to see the bindings.
+
 ## Common Commands
 
 ```bash
@@ -57,7 +72,7 @@ Commit and push the Brewfile change after confirming the install works.
 ## What Gets Configured
 
 - CLI tools and apps from `Brewfile`
-- Zsh, Git, Starship, shell defaults, and Neovim via GNU Stow
+- Zsh, Git, Starship, shell defaults, Neovim, and Rex via GNU Stow
 - fzf shell integration
 - iTerm2 preferences
 - VS Code and Cursor user settings when those files do not already exist
@@ -77,6 +92,7 @@ dotfiles/
 ├── packages/           # Stow packages symlinked into $HOME
 │   ├── git/            # ~/.config/git/
 │   ├── nvim/           # ~/.config/nvim/
+│   ├── rex/            # ~/.config/rex/init.lua
 │   ├── shell/          # ~/.fzf.zsh, ~/.hushlogin, ~/.gemrc
 │   ├── starship/       # ~/.config/starship.toml
 │   └── zsh/            # ~/.zshrc
