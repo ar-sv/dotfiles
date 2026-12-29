@@ -28,10 +28,12 @@ echo "Cleaning up old symlinks..."
 rm -f ~/.zshrc ~/.fzf.zsh ~/.gitconfig ~/.gemrc ~/.hushlogin
 rm -f ~/.config/starship.toml
 rm -rf ~/.config/git
-[ -L ~/.config/ghostty ] && rm ~/.config/ghostty
-rm -f ~/.config/ghostty/config.ghostty
 echo "Stowing dotfiles..."
 cd "$SCRIPT_DIR/packages" && stow --verbose --target="$HOME" --restow */
+
+echo "==> Configuring the Rex quick terminal..."
+defaults write com.superlogical.rex Workspace.quickTerminalPin -string top
+defaults write com.superlogical.rex Workspace.quickTerminalPinHeightPercent -int 45
 
 echo "==> Setting up FZF..."
 "$(brew --prefix)"/opt/fzf/install --key-bindings --completion --no-update-rc
@@ -62,7 +64,6 @@ echo "Done! Next steps:"
 echo "  1. Create ~/.gitconfig.local with your name/email"
 echo "  2. Create ~/.zshrc.local for machine-specific config"
 echo "  3. Restart your terminal"
-echo "  4. Grant Ghostty Accessibility permission for the global Cmd+\\ show/hide shortcut"
-echo "     (System Settings > Privacy & Security > Accessibility)"
+echo "  4. In Rex, reload the config and run 'Apply Warp Dark' from the command palette (Cmd+Shift+P)"
 echo "  5. Add $SCRIPT_DIR/apps/raycast/scripts as a Raycast script directory"
 echo "     (Raycast Settings > Extensions > Script Commands)"

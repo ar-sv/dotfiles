@@ -32,6 +32,10 @@ wip() {
 
 eval "$(starship init zsh)"
 
+if [[ -n ${REX_BLOCK:-} && -o interactive && -r ~/.config/rex/notifications.zsh ]]; then
+  source ~/.config/rex/notifications.zsh
+fi
+
 # sentry
 fpath=("/Users/akshay/.local/share/zsh/site-functions" $fpath)
 

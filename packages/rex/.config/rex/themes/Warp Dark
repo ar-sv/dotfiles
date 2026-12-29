@@ -1,4 +1,4 @@
-# Warp's bundled "Warp Dark" theme, converted to Ghostty's format.
+# Warp's bundled "Warp Dark" theme, adapted for Rex.
 # Source: https://github.com/warpdotdev/themes/blob/main/warp_bundled/warp_dark.yaml
 
 palette = 0=#616161

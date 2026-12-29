@@ -19,9 +19,9 @@ brew "opencode"
 
 # Fonts
 cask "font-fira-code-nerd-font"
+cask "font-jetbrains-mono-nerd-font"
 
 # Apps
-cask "ghostty"
 cask "visual-studio-code"
 cask "codex"
 cask "claude"

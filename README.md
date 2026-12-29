@@ -46,32 +46,40 @@ Raycast Settings → Extensions → Script Commands → Add Script Directory →
 
 New scripts dropped into that directory are picked up automatically.
 
-## Ghostty
-
-The terminal config lives at `packages/ghostty/.config/ghostty/config.ghostty`
-and is symlinked into `~/.config/ghostty/`.
-
-- Reload a running Ghostty with Cmd+Shift+, after editing. Titlebar and
-  quick-terminal changes need a full restart.
-- Browse the built-in themes with `ghostty +list-themes`, then edit the `theme =` line.
-- The global Cmd+\ show/hide shortcut needs Accessibility permission once per machine:
-  System Settings → Privacy & Security → Accessibility → Ghostty.
-- Check the file with `ghostty +validate-config`.
-
 ## Rex
 
-Install Rex separately. The installer links
-[`packages/rex/.config/rex/init.lua`](packages/rex/.config/rex/init.lua) to
-`~/.config/rex/init.lua`. If you already have a standalone `init.lua`, move it
-to a backup before the first install.
+Install [Rex for Mac](https://www.superlogical.com/rex/docs/installation)
+separately. Before the first install, back up any standalone
+`~/.config/rex/init.lua`. The installer links [the Rex package](packages/rex/.config/rex)
+into `~/.config/rex/` and installs JetBrainsMono Nerd Font.
 
-The bindings carry over the iTerm2 shortcuts. Cmd+Left/Right cycles through
-panes, Shift+Cmd+Left/Right moves tabs, and Shift+Enter sends Ctrl+J.
+With Rex open, run `rex config check && rex config reload`. Press **Cmd+Shift+P**
+and choose **Apply Warp Dark** once per Mac. This imports the palette, sets
+14 pt text and 8 pt padding, and enables a steady block cursor and copy on
+selection. Repeat the action after changing the palette or Mac preferences
+in [init.lua](packages/rex/.config/rex/init.lua). It works from the palette
+with Remote Control off.
 
-To link only Rex from the repo root, run
-`stow --dir=packages --target="$HOME" --restow rex`.
-After editing the file, check it and reload the running server with
-`rex config check && rex config reload`. Run `rex keymap` to see the bindings.
+| Shortcut | Action |
+| --- | --- |
+| `Cmd+\` | Show or hide Rex from any app |
+| Cmd+D / Cmd+Shift+D | Split right / down |
+| Cmd+Option+Arrow / Cmd+Control+Arrow | Focus / resize a pane |
+| Cmd+Shift+Enter | Zoom or restore a pane |
+| `Cmd+Shift+[` / `Cmd+Shift+]` | Previous / next tab |
+| Cmd+Left / Cmd+Right | Start / end of the command line |
+| Cmd+Up / Cmd+Down | Previous / next prompt |
+| Cmd+K / Cmd+Z | Clear the terminal / undo close |
+| Shift+Enter | Send a newline |
+| Cmd+Shift+, | Reload the Lua config |
+
+New Zsh shells in Rex report commands lasting at least 10 seconds to Rex's
+activity indicators and notifications. The installer pins the quick terminal
+to the top at 45% of the screen height. Assign a separate quick terminal
+shortcut in Rex settings if you want one.
+
+To relink only Rex, run `stow --dir=packages --target="$HOME" --restow rex`
+from the repo root. Run `rex keymap` to inspect the configured bindings.
 
 ## Common Commands
 
@@ -94,7 +102,7 @@ Commit and push the Brewfile change after confirming the install works.
 ## What Gets Configured
 
 - CLI tools and apps from `Brewfile`
-- Zsh, Git, Starship, shell defaults, Neovim, Ghostty, and Rex via GNU Stow
+- Zsh, Git, Starship, shell defaults, Neovim, and Rex via GNU Stow
 - fzf shell integration
 - VS Code and Cursor user settings when those files do not already exist
 - Raycast script commands (directory added manually once, see above)
@@ -112,10 +120,9 @@ Commit and push the Brewfile change after confirming the install works.
 ```text
 dotfiles/
 ├── packages/           # Stow packages symlinked into $HOME
-│   ├── ghostty/        # ~/.config/ghostty/
 │   ├── git/            # ~/.config/git/
 │   ├── nvim/           # ~/.config/nvim/
-│   ├── rex/            # ~/.config/rex/init.lua
+│   ├── rex/            # ~/.config/rex/
 │   ├── shell/          # ~/.fzf.zsh, ~/.hushlogin, ~/.gemrc
 │   ├── starship/       # ~/.config/starship.toml
 │   └── zsh/            # ~/.zshrc
