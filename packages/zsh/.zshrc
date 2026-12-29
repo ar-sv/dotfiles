@@ -31,3 +31,10 @@ wip() {
 }
 
 eval "$(starship init zsh)"
+
+# sentry
+fpath=("/Users/akshay/.local/share/zsh/site-functions" $fpath)
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/akshay/.local/bin:$PATH"

@@ -28,15 +28,13 @@ echo "Cleaning up old symlinks..."
 rm -f ~/.zshrc ~/.fzf.zsh ~/.gitconfig ~/.gemrc ~/.hushlogin
 rm -f ~/.config/starship.toml
 rm -rf ~/.config/git
+[ -L ~/.config/ghostty ] && rm ~/.config/ghostty
+rm -f ~/.config/ghostty/config.ghostty
 echo "Stowing dotfiles..."
 cd "$SCRIPT_DIR/packages" && stow --verbose --target="$HOME" --restow */
 
 echo "==> Setting up FZF..."
 "$(brew --prefix)"/opt/fzf/install --key-bindings --completion --no-update-rc
-
-echo "==> Configuring iTerm2..."
-defaults write com.googlecode.iterm2 PrefsCustomFolder -string "$SCRIPT_DIR/apps/iterm2"
-defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
 echo "==> Configuring VS Code & Cursor..."
 for app_dir in "Code" "Cursor"; do
@@ -56,8 +54,15 @@ for app_dir in "Code" "Cursor"; do
   done
 done
 
+echo "==> Configuring Raycast scripts..."
+chmod +x "$SCRIPT_DIR"/apps/raycast/scripts/*.sh
+
 echo ""
 echo "Done! Next steps:"
 echo "  1. Create ~/.gitconfig.local with your name/email"
 echo "  2. Create ~/.zshrc.local for machine-specific config"
 echo "  3. Restart your terminal"
+echo "  4. Grant Ghostty Accessibility permission for the global Cmd+\\ show/hide shortcut"
+echo "     (System Settings > Privacy & Security > Accessibility)"
+echo "  5. Add $SCRIPT_DIR/apps/raycast/scripts as a Raycast script directory"
+echo "     (Raycast Settings > Extensions > Script Commands)"

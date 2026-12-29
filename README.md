@@ -36,6 +36,28 @@ Then edit them:
 
 Restart your terminal after editing local shell config.
 
+## Raycast Script Commands
+
+Raycast stores its script directories in its own database, so the installer cannot
+register them. Add the directory once per machine:
+
+Raycast Settings → Extensions → Script Commands → Add Script Directory →
+`~/dev/dotfiles/apps/raycast/scripts`
+
+New scripts dropped into that directory are picked up automatically.
+
+## Ghostty
+
+The terminal config lives at `packages/ghostty/.config/ghostty/config.ghostty`
+and is symlinked into `~/.config/ghostty/`.
+
+- Reload a running Ghostty with Cmd+Shift+, after editing. Titlebar and
+  quick-terminal changes need a full restart.
+- Browse the built-in themes with `ghostty +list-themes`, then edit the `theme =` line.
+- The global Cmd+\ show/hide shortcut needs Accessibility permission once per machine:
+  System Settings → Privacy & Security → Accessibility → Ghostty.
+- Check the file with `ghostty +validate-config`.
+
 ## Rex
 
 Install Rex separately. The installer links
@@ -72,10 +94,10 @@ Commit and push the Brewfile change after confirming the install works.
 ## What Gets Configured
 
 - CLI tools and apps from `Brewfile`
-- Zsh, Git, Starship, shell defaults, Neovim, and Rex via GNU Stow
+- Zsh, Git, Starship, shell defaults, Neovim, Ghostty, and Rex via GNU Stow
 - fzf shell integration
-- iTerm2 preferences
 - VS Code and Cursor user settings when those files do not already exist
+- Raycast script commands (directory added manually once, see above)
 
 ## How It Works
 
@@ -90,6 +112,7 @@ Commit and push the Brewfile change after confirming the install works.
 ```text
 dotfiles/
 ├── packages/           # Stow packages symlinked into $HOME
+│   ├── ghostty/        # ~/.config/ghostty/
 │   ├── git/            # ~/.config/git/
 │   ├── nvim/           # ~/.config/nvim/
 │   ├── rex/            # ~/.config/rex/init.lua
@@ -97,7 +120,7 @@ dotfiles/
 │   ├── starship/       # ~/.config/starship.toml
 │   └── zsh/            # ~/.zshrc
 ├── apps/               # App configs not managed by Stow
-│   ├── iterm2/
+│   ├── raycast/        # Raycast script commands
 │   ├── vscode/
 │   └── cursorrules/
 ├── examples/           # Local config templates

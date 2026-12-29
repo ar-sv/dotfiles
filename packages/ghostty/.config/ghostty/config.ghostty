@@ -1,0 +1,142 @@
+# Ghostty configuration
+# https://ghostty.org/docs/config
+#
+# Ghostty's defaults are good. This file only adds what is commonly
+# recommended. Useful commands:
+#
+#   ghostty +list-themes                    interactive theme previewer
+#   ghostty +show-config --default --docs   every option, documented
+#   ghostty +list-keybinds --default        default keybinds
+#   ghostty +validate-config                check this file
+#
+# Reload a running Ghostty with Cmd+Shift+, (titlebar style and
+# quick-terminal position changes need a full restart).
+
+# ---------------------------------------------------------------------------
+# Theme
+# ---------------------------------------------------------------------------
+# About 460 themes are built in. Preview them live with `ghostty +list-themes`
+# and change the line below. A dark:/light: pair follows macOS appearance.
+# "Warp Dark" is a custom theme in themes/ (dark gray #1e2021 background). It is
+# used regardless of macOS appearance.
+theme = Warp Dark
+
+# Other community favorites, ready to paste over the line above:
+#   theme = dark:Warp Dark,light:Modus Operandi
+#   theme = dark:Modus Vivendi,light:Modus Operandi
+#   theme = dark:GitHub Dark High Contrast,light:GitHub Light High Contrast
+#   theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+#   theme = dark:TokyoNight Night,light:TokyoNight Day
+#   theme = dark:Kanagawa Wave,light:Kanagawa Lotus
+#   theme = dark:Rose Pine Moon,light:Rose Pine Dawn
+#   theme = dark:Gruvbox Dark Hard,light:Gruvbox Light Hard
+#   theme = dark:Everforest Dark Hard,light:Everforest Light Med
+#   theme = dark:Flexoki Dark,light:Flexoki Light
+#   theme = dark:GitHub Dark Default,light:GitHub Light Default
+#   theme = Vesper
+#   theme = Poimandres
+#   theme = Solarized Osaka Night
+#   theme = Dracula
+#   theme = Nord
+
+# ---------------------------------------------------------------------------
+# Font
+# ---------------------------------------------------------------------------
+# Ghostty bundles JetBrains Mono and the Nerd Font symbol set, so nothing
+# needs installing and starship/eza/nvim icons render without a patched font.
+font-size = 14
+
+# Alternatives (FiraCode Nerd Font is installed via the Brewfile):
+#   font-family = FiraCode Nerd Font Mono
+# Heavier strokes, closer to Terminal.app rendering:
+#   font-thicken = true
+
+# ---------------------------------------------------------------------------
+# Window
+# ---------------------------------------------------------------------------
+# The default titlebar style ("transparent") with the native macOS tab bar.
+# Ghostty's "tabs" style puts tabs inside the titlebar, but on macOS 27 it
+# does not draw them (ghostty-org/ghostty discussions #14244, #14421).
+# Switch back once a Ghostty release fixes it:
+#   macos-titlebar-style = tabs
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+# Restore windows, tabs, and splits on relaunch.
+window-save-state = always
+
+# Dock icon variants drawn by the Ghostty team:
+#   macos-icon = glass
+# Options: official, blueprint, chalkboard, glass, holographic, microchip,
+# paper, retro, xray
+
+# ---------------------------------------------------------------------------
+# Shell integration
+# ---------------------------------------------------------------------------
+# Injected automatically for zsh: prompt jumping (Cmd+Up/Down), cwd-aware
+# tabs, command-finished notifications. The two SSH features fix
+# "xterm-ghostty: unknown terminal type" on remote hosts by copying the
+# terminfo over, or falling back to TERM=xterm-256color. no-cursor stops
+# the integration from switching to a bar cursor at the prompt.
+shell-integration-features = no-cursor,ssh-env,ssh-terminfo
+
+# ---------------------------------------------------------------------------
+# Cursor
+# ---------------------------------------------------------------------------
+# Always a block, so the prompt does not look like vi INSERT mode.
+cursor-style = block
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+
+# ---------------------------------------------------------------------------
+# Clipboard and mouse
+# ---------------------------------------------------------------------------
+# Selecting text copies it to the system clipboard.
+copy-on-select = clipboard
+clipboard-paste-protection = false
+mouse-hide-while-typing = true
+
+# ---------------------------------------------------------------------------
+# Scrollback
+# ---------------------------------------------------------------------------
+# Bytes per terminal. Default is 10 MB.
+scrollback-limit = 100000000
+
+# ---------------------------------------------------------------------------
+# Notifications
+# ---------------------------------------------------------------------------
+# When a command that ran for more than 10 seconds finishes in a tab or split
+# you are not looking at: bounce the dock, mark the tab, and send a macOS
+# notification. Claude Code's own desktop notifications work in Ghostty
+# without any extra setup.
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = bell,notify
+notify-on-command-finish-after = 10s
+
+# ---------------------------------------------------------------------------
+# Quick terminal
+# ---------------------------------------------------------------------------
+# Drops a terminal down from the top of the screen. No shortcut is bound.
+quick-terminal-position = top
+quick-terminal-size = 45%
+
+# ---------------------------------------------------------------------------
+# Keybinds
+# ---------------------------------------------------------------------------
+# The defaults cover the essentials:
+#   Cmd+T / Cmd+Shift+[ ]        new tab / previous, next tab
+#   Cmd+D / Cmd+Shift+D          split right / down
+#   Cmd+Alt+arrows               move between splits
+#   Cmd+Shift+Enter              zoom the current split
+#   Cmd+F, Cmd+G                 search scrollback, next match
+#   Cmd+Up / Cmd+Down            jump to previous / next prompt
+#   Cmd+Shift+P                  command palette
+#   Cmd+Z                        undo closing a tab, split, or window
+#   Cmd+, / Cmd+Shift+,          open / reload this config
+# Shift+Enter and Option shortcuts in Claude Code work without extra bindings.
+
+# Cmd+\ from anywhere on the system shows or hides all Ghostty windows.
+# Requires Accessibility permission:
+# System Settings > Privacy & Security > Accessibility > Ghostty.
+keybind = global:super+backslash=toggle_visibility
