@@ -1,7 +1,9 @@
 -- Show or hide Rex from any app.
 rex.bind("cmd+\\", "client.visibility.toggle")
 
--- Cycle through sessions.
+-- Cycle through tabs in the current session. Add Control to switch sessions.
+rex.bind("alt+cmd+[", "client.tab.previous")
+rex.bind("alt+cmd+]", "client.tab.next")
 rex.bind("ctrl+alt+cmd+[", "session.previous")
 rex.bind("ctrl+alt+cmd+]", "session.next")
 
